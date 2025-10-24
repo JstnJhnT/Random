@@ -1,0 +1,114 @@
+import java.util.HashMap;
+import java.util.Scanner;
+
+public class StudentDirectory {
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+
+        HashMap<String, String> studentList = new HashMap<>();
+
+        System.out.print("No. of Students : ");
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        for(int i = 0; i < n; i++){
+
+            System.out.print("> Student Number  : ");
+            String studNum = sc.nextLine();
+
+            System.out.print("> Student Name    : ");
+            String studName = sc.nextLine();
+
+            studentList.put(studNum, studName);
+        }
+
+        System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+        System.out.println("Student Directory : ");
+        for(String key : studentList.keySet()) 
+        {
+            System.out.println("> Student Number : " + key + ", Name : " + studentList.get(key));
+        }
+
+        int choice;
+        do {
+            System.out.println("-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=");
+            System.out.println("Menu    : ");
+            System.out.println(" 1 -> Search ");
+            System.out.println(" 2 -> Remove ");
+            System.out.println(" 3 -> Add/Update ");
+            System.out.println(" 4 -> Exit ");
+            System.out.print("\nChoice : ");
+            choice = sc.nextInt();
+            sc.nextLine();
+        
+
+            switch(choice) {
+                case 1:
+                System.out.print("> Search via Student Number : ");
+                String searchNum = sc.nextLine();
+                if (studentList.containsKey(searchNum)) {
+                    System.out.println("> Student found : " + studentList.get(searchNum));
+                }
+                else
+                {
+                    System.out.println("> Student does not exist!");
+                }
+                break;
+
+                case 2:
+                System.out.print("> Remove via Student Number : ");
+                String removeNum = sc.nextLine();
+                if (studentList.containsKey(removeNum)) {
+                    studentList.remove(removeNum);
+                    System.out.println("> Student successfully removed.");
+                }
+                else
+                {
+                    System.out.println("> Student does not exist!");
+                }
+                System.out.println("Updated Student Directory : ");
+                for(String key : studentList.keySet()) 
+                {
+                    System.out.println("> Student Number : " + key + ", Name : " + studentList.get(key));
+                }
+                break;
+
+                case 3:
+                System.out.print("> Add via Student Number : ");
+                String newNum = sc.nextLine();
+                System.out.println("> New Student's Name : ");
+                String newName = sc.nextLine();
+                if (studentList.containsKey(newNum)) {
+                    studentList.put(newNum, newName);
+                    System.out.println("> Student iInformation sSuccessfully updated!");
+                    }
+                else
+                {
+                    studentList.put(newNum, newName);
+                    System.out.println("> Student successfully added!");
+                }
+                System.out.println("Updated Student Directory : ");
+                for(String key : studentList.keySet()) 
+                {
+                    System.out.println("> Student Number : " + key + ", Name : " + studentList.get(key));
+                }
+                break;
+
+                case 4:
+                System.out.println("Exiting Program...");
+                break;
+
+                default:
+                System.out.println("Choice is invalid!");
+            }
+        
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
+
+        
+    
+
+
